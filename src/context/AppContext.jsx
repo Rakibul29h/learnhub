@@ -33,6 +33,7 @@ export const AppProvider = ({ children }) => {
   const handleLogout = async () => {
     try {
       await logout();
+       document.cookie = "userEmail=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
       showNotification("Signed out successfully.");
     } catch (error) {
       showNotification("Error signing out.");

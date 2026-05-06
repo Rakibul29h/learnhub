@@ -24,6 +24,9 @@ export default function AddCoursePage() {
   const fileInputRef = useRef(null);
   const { handleAddCourse, showNotification,user } = useApp();
 
+    console.log(user)
+ const instructor_email=user?.email;
+
   const [formData, setFormData] = useState({
     title: "",
     instructor: "Guest User",
@@ -90,14 +93,14 @@ export default function AddCoursePage() {
       const coursePayload = {
         title: formData.title,
         instructor: formData.instructor,
-        instructor_email: user.email,
+        instructor_email,
         category: formData.category,
         level: formData.level,
         price: parseFloat(formData.price) || 0,
         originalPrice: (parseFloat(formData.price) || 0) * 1.2,
         duration: formData.duration,
         description: formData.description,
-        image: imageUrl, // from imageUpload
+        image: imageUrl,  
         learningPoints: learningPoints.filter((p) => p.trim() !== ""),
         rating: 4.5,
         reviews: 0,

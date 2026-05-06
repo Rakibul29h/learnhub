@@ -2,7 +2,7 @@ import React from "react";
 
 const Badge = ({ children, variant = "primary" }) => {
   const styles = {
-    primary: "bg-primary/10 text-primary",
+    primary: "bg-black/30 text-white ",
     success: "bg-success/10 text-success",
     warning: "bg-warning/10 text-warning",
     neutral: "bg-base-300 text-base-content/70",

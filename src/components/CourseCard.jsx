@@ -11,57 +11,6 @@ const CourseCard = ({ course, onAction, viewType = "grid" }) => {
     "--tw-shadow": "0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color)"
   };
 
-  if (viewType === "list") {
-    return (
-      <div 
-        className="bg-base-100 border border-base-300 rounded-xl p-4 flex items-center gap-4 hover:shadow-lg hover:border-primary/30 transition-all group"
-        style={shadowStyle}
-      >
-        <img
-          src={course.image}
-          alt={course.title}
-          className="w-24 h-16 rounded-lg object-cover flex-shrink-0"
-        />
-        <div className="grow">
-          <div className="flex items-center gap-2 mb-1">
-            <Badge
-              variant={course.status === "Published" ? "success" : "warning"}
-            >
-              {course.status}
-            </Badge>
-            <span className="text-xs text-base-content/60 font-medium tracking-wide">
-              {course.category}
-            </span>
-          </div>
-          <Link href={`/courses/${course.id}`}>
-            <h3 className="font-bold text-base-content group-hover:text-primary transition-colors cursor-pointer line-clamp-1">
-              {course.title}
-            </h3>
-          </Link>
-        </div>
-        <div className="hidden md:flex flex-col items-end gap-1 px-4 border-r border-base-300">
-          <span className="text-sm font-semibold text-base-content/80">
-            {course.students.toLocaleString()} students
-          </span>
-          <div className="flex items-center gap-1 text-warning">
-            <Star size={14} fill="currentColor" />
-            <span className="text-sm font-bold">{course.rating}</span>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <button className="p-2 text-base-content/40 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors">
-            <Edit3 size={18} />
-          </button>
-          <button
-            onClick={() => onAction && onAction("delete", course)}
-            className="p-2 text-base-content/40 hover:text-error hover:bg-error/10 rounded-lg transition-colors"
-          >
-            <Trash2 size={18} />
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div 

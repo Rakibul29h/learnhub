@@ -1,76 +1,99 @@
 "use client";
 
 import React from "react";
-import { User, Mail, Calendar, LogOut } from "lucide-react";
+import {
+  User,
+  Mail,
+  Calendar,
+  LogOut,
+  BookOpen,
+} from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import Button from "@/components/button/Button";
+import Image from "next/image";
 
 export default function ProfilePage() {
   const { user, handleLogout } = useApp();
 
-  // Do not return null here, let ProtectedRoute handle the logic
   return (
     <ProtectedRoute>
-      <div className="min-h-[80vh] flex items-center justify-center bg-base-200/50 py-12 px-6 pt-24">
-        <div className="card w-full max-w-md bg-base-100 shadow-xl border border-base-300 rounded-3xl overflow-hidden">
-          <div className="card-body p-8 items-center text-center">
-            {/* Simple Avatar - only show if user exists (ProtectedRoute ensures this) */}
-            {user && (
-              <>
-                <div className="w-24 h-24 rounded-full bg-primary text-primary-content flex items-center justify-center text-4xl font-black mb-6 shadow-lg">
-                  {user.name.charAt(0).toUpperCase()}
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-base-200 to-base-300 px-6 py-16">
+        
+        {/* Card */}
+        <div className="relative w-full max-w-md bg-base-100 rounded-3xl shadow-2xl border border-base-300 overflow-hidden">
+
+          {/* Top Gradient Banner */}
+          <div className="h-32 bg-gradient-to-r from-primary to-secondary"></div>
+
+          <div className="px-8 pb-8 -mt-16 text-center">
+
+            {/* Avatar */}
+            <div className="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-base-100 shadow-xl relative">
+              {user?.photoURL ? (
+                <Image
+                  src={user.photoURL}
+                  alt="profile"
+                  fill
+                  className="object-cover"
+                  sizes="112px"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-primary text-primary-content text-4xl font-bold">
+                  {user?.name?.charAt(0)}
                 </div>
+              )}
+            </div>
 
-                {/* Basic Info */}
-                <div className="space-y-1 mb-8">
-                  <h1 className="text-2xl font-bold text-base-content">{user.name}</h1>
-                  <p className="text-base-content/60 text-sm">{user.email}</p>
+            {/* Name + Email */}
+            <div className="mt-4">
+              <h1 className="text-2xl font-extrabold text-base-content">
+                {user?.name}
+              </h1>
+              <p className="text-sm text-base-content/60">
+                {user?.email}
+              </p>
+            </div>
+
+            {/* Stats */}
+         
+
+            {/* Info Section */}
+            <div className="mt-8 space-y-4 text-left border-t border-base-200 pt-6">
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-base-content/60">
+                  <User size={16} />
+                  <span>Role</span>
                 </div>
+                <span className="font-semibold">Instructor</span>
+              </div>
 
-                {/* Details List */}
-                <div className="w-full space-y-4 pt-6 border-t border-base-200">
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2 text-base-content/60">
-                      <User size={16} />
-                      <span>Role</span>
-                    </div>
-                    <span className="font-bold text-base-content">Instructor</span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2 text-base-content/60">
-                      <Mail size={16} />
-                      <span>Status</span>
-                    </div>
-                    <span className="badge badge-success badge-sm font-bold">Active</span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2 text-base-content/60">
-                      <Calendar size={16} />
-                      <span>Joined</span>
-                    </div>
-                    <span className="font-bold text-base-content">May 2024</span>
-                  </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-base-content/60">
+                  <Mail size={16} />
+                  <span>Status</span>
                 </div>
+                <span className="badge badge-success badge-sm font-bold">
+                  Active
+                </span>
+              </div>
 
-                {/* Actions */}
-                <div className="w-full grid grid-cols-1 gap-3 mt-10">
-                  <Button variant="primary" className="w-full rounded-xl">
-                    Edit Profile
-                  </Button>
-                  <Button 
-                    variant="ghost" 
-                    onClick={handleLogout}
-                    className="w-full rounded-xl text-error hover:bg-error/10"
-                  >
-                    <LogOut size={18} className="mr-2" />
-                    Sign Out
-                  </Button>
-                </div>
-              </>
-            )}
+
+            </div>
+
+            {/* Actions */}
+            <div className="mt-8 space-y-3">
+
+              <Button
+                variant="ghost"
+                onClick={handleLogout}
+                className="w-full rounded-xl text-error hover:bg-error/10"
+              >
+                <LogOut size={18} className="mr-2" />
+                Sign Out
+              </Button>
+            </div>
           </div>
         </div>
       </div>

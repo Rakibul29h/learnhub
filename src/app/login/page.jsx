@@ -32,7 +32,8 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await login(formData.email, formData.password);
+      const res=await login(formData.email, formData.password);
+       document.cookie = `userEmail=${res.user.email}; path=/`;
       showNotification("Successfully logged in! 👋");
       router.push(redirectPath);
     } catch (err) {
@@ -48,7 +49,7 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      await login("demo@learnhub.com", "password123");
+      await login("karim@jarim.com", "12345678");
       showNotification("Logged in with Demo Account! 🚀");
       router.push(redirectPath);
     } catch (err) {
@@ -63,7 +64,8 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      await loginWithGoogle();
+      const user=await loginWithGoogle();
+       document.cookie = `userEmail=${user.email}; path=/`;
       showNotification("Welcome back! 👋");
       router.push(redirectPath);
     } catch (err) {

@@ -1,4 +1,96 @@
 @import "tailwindcss";
+@plugin "daisyui";
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-base-100: oklch(98% 0.02 240);
+  --color-base-200: oklch(95% 0.03 240);
+  --color-base-300: oklch(92% 0.04 240);
+  --color-base-content: oklch(20% 0.05 240);
+
+  --color-primary: oklch(55% 0.30 265);
+  --color-primary-content: oklch(98% 0.01 265);
+
+  --color-secondary: oklch(68% 0.26 330);
+  --color-secondary-content: oklch(98% 0.01 330);
+
+  --color-accent: oklch(72% 0.22 180);
+  --color-accent-content: oklch(15% 0.03 180);
+
+  --color-neutral: oklch(22% 0.03 250);
+  --color-neutral-content: oklch(96% 0.01 250);
+
+  --color-info: oklch(72% 0.18 230);
+  --color-info-content: oklch(15% 0.02 230);
+
+  --color-success: oklch(72% 0.22 150);
+  --color-success-content: oklch(15% 0.03 150);
+
+  --color-warning: oklch(84% 0.20 85);
+  --color-warning-content: oklch(25% 0.04 85);
+  --shadow-color: 0 0% 0%;
+
+  --color-error: oklch(65% 0.28 25);
+  --color-error-content: oklch(98% 0.01 25);
+
+  /* Optional DaisyUI extras */
+
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+
+}
+
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+
+  --color-base-100: oklch(17% 0.02 260);
+  --color-base-200: oklch(21% 0.025 260);
+  --color-base-300: oklch(26% 0.03 260);
+  --color-base-content: oklch(95% 0.01 260);
+
+  --color-primary: oklch(72% 0.22 265);
+  --color-primary-content: oklch(18% 0.03 265);
+
+  --color-secondary: oklch(74% 0.20 330);
+  --color-secondary-content: oklch(18% 0.03 330);
+
+  --color-accent: oklch(78% 0.18 180);
+  --color-accent-content: oklch(18% 0.03 180);
+
+  --color-neutral: oklch(12% 0.015 255);
+  --color-neutral-content: oklch(96% 0.01 255);
+
+  --color-info: oklch(74% 0.16 230);
+  --color-info-content: oklch(18% 0.03 230);
+
+  --color-success: oklch(76% 0.18 150);
+  --color-success-content: oklch(18% 0.03 150);
+
+  --color-warning: oklch(85% 0.18 90);
+  --color-warning-content: oklch(20% 0.04 90);
+
+  --color-error: oklch(70% 0.24 25);
+  --color-error-content: oklch(18% 0.03 25);
+  --shadow-color: 0 0% 100%;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
 
 :root {
   --background: #ffffff;
@@ -8,8 +100,6 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +109,20 @@
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  input:focus,
+  textarea:focus,
+  select:focus,
+  button:focus {
+    outline: none !important;
+    --tw-ring-offset-width: 0px !important;
+    --tw-ring-width: 0px !important;
+  }
 }
+
+body {
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));

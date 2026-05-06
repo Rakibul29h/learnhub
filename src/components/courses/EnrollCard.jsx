@@ -3,6 +3,7 @@
 import React from "react";
 import { PlayCircle, CheckCircle } from "lucide-react";
 import Button from "@/components/button/Button";
+import Image from "next/image";
 
 const EnrollCard = ({ course }) => {
   const handleEnroll = () => {
@@ -11,6 +12,8 @@ const EnrollCard = ({ course }) => {
     alert("Enrollment logic would go here!");
   };
 
+  console.log(course.image)
+
   const handleAddToCart = () => {
     console.log(`Adding ${course.title} to cart`);
     alert("Added to cart!");
@@ -18,16 +21,16 @@ const EnrollCard = ({ course }) => {
 
   return (
     <div className="sticky top-28 bg-base-100 rounded-3xl border border-base-300 shadow-2xl overflow-hidden text-base-content">
-      <div className="aspect-video relative group overflow-hidden">
-        <img
-          src={course.image}
-          alt={course.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-          <PlayCircle size={64} className="text-white" />
-        </div>
-      </div>
+<div className="relative group overflow-hidden rounded-xl aspect-video">
+  <Image
+    src={course.image}
+    alt={course.title}
+    fill
+    className="object-cover transition-transform duration-500 group-hover:scale-105"
+    sizes="(max-width: 768px) 100vw, 400px"
+    priority={false}
+  />
+</div>
 
       <div className="p-8 space-y-6">
         <div className="flex items-end gap-3">
@@ -38,7 +41,7 @@ const EnrollCard = ({ course }) => {
             </span>
           )}
           <span className="text-success font-bold text-sm mb-1 ml-auto">
-            {Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100)}% OFF
+           25% OFF
           </span>
         </div>
 

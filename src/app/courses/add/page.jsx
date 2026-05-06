@@ -26,6 +26,7 @@ export default function AddCoursePage() {
 
     console.log(user)
  const instructor_email=user?.email;
+ const istructor_name=user?.name || user?.displayName;
 
   const [formData, setFormData] = useState({
     title: "",
@@ -94,10 +95,11 @@ export default function AddCoursePage() {
         title: formData.title,
         instructor: formData.instructor,
         instructor_email,
+        istructor_name,
         category: formData.category,
         level: formData.level,
         price: parseFloat(formData.price) || 0,
-        originalPrice: (parseFloat(formData.price) || 0) * 1.2,
+        originalPrice: (parseFloat(formData.price) || 0) * 1.25,
         duration: formData.duration,
         description: formData.description,
         image: imageUrl,  

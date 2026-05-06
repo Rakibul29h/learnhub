@@ -22,6 +22,7 @@ export default async function CourseDetailsPage({ params }) {
   const { id } = await params;
   
   const course = await getSingleCourses(id);
+  console.log(course)
 
   if (!course) {
     return (
@@ -68,7 +69,7 @@ export default async function CourseDetailsPage({ params }) {
               </div>
             </div>
 
-            <InstructorBadge name={course.instructor} size="lg" className="pt-4" />
+            <InstructorBadge name={course.instructor_name} size="lg" className="pt-4" />
           </div>
 
           {/* FLOATING ENROLL CARD (Mobile view will show it here) */}

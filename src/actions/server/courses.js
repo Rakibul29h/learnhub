@@ -14,14 +14,26 @@ export const getCourses = async () => {
 };
 
 export const getSingleCourses = async (id) => {
-  if (id.length != 24) {
-    return {};
+  try {
+    if (!ObjectId.isValid(id)) {
+      return null;
+    }
+
+    const course = await dbConnect(collections.COURSES).findOne({
+      _id: new ObjectId(id),
+    });
+
+    if (!course) return null;
+
+    return {
+      ...course,
+      _id: course._id.toString(),
+      createdAt: course.createdAt?.toISOString?.() || null,
+    };
+  } catch (err) {
+    console.error("getSingleCourses error:", err);
+    return null;
   }
-  const query = { _id: new ObjectId(id) };
-
-  const course = await dbConnect(collections.COURSES).findOne(query);
-
-  return { ...course, _id: course._id.toString() } || {};
 };
 
 export const postCourse = async (payload) => {
@@ -33,6 +45,7 @@ export const postCourse = async (payload) => {
     level,
     price,
     originalPrice,
+    istructor_name,
     duration,
     description,
     image,
@@ -54,6 +67,7 @@ export const postCourse = async (payload) => {
     title,
     instructor,
     instructor_email,
+    istructor_name,
     category,
     level,
     price,
@@ -74,7 +88,7 @@ export const postCourse = async (payload) => {
  return {
     success: true,
     data: {
-      insertedId: result.insertedId.toString(), // ✅ FIX
+      insertedId: result.insertedId.toString(), 
     },
   };
 };

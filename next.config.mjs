@@ -2,7 +2,7 @@
 const nextConfig = {
   /* config options here */
   images: {
-    domains: ["i.ibb.coM","lh3.googleusercontent.com"], 
+    domains: ["i.ibb.co","lh3.googleusercontent.com"], 
   },
 };
 
